@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import CarImage from "../components/CarImage";
 import { CATEGORIES, HERO_IMAGE, type Destination } from "./home-content";
 
 /** Category tiles, the featured car and the AI Car Finder teaser. */
@@ -53,11 +53,10 @@ export default function HomeCollection({ destination }: { destination: Destinati
 
       <section className="mx-auto grid max-w-[1300px] gap-5 px-5 pb-20 sm:px-8 lg:grid-cols-[1.4fr_1fr] lg:px-12 lg:pb-24">
         <article className="relative min-h-[440px] overflow-hidden rounded-3xl bg-[#0a1411] text-white">
-          <Image
+          <CarImage
             src={HERO_IMAGE}
+            fallbackSrc="/images/cars/bmw-m4.jpg"
             alt="BMW M4"
-            fill
-            unoptimized
             sizes="(min-width: 1024px) 60vw, 100vw"
             className="absolute inset-0 h-full w-full object-cover"
           />

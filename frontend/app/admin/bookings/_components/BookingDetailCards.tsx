@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Booking, Branch } from "@/lib/types";
-import { CarIllustration } from "../../_components/icons";
+import { carDisplayName, carImages } from "@/lib/cars";
+import CarImage from "../../../components/CarImage";
 import { formatDate, formatDays, humanize, initial } from "../../_lib/format";
 import { cardClass } from "../../_lib/ui";
 
@@ -68,8 +69,13 @@ export function VehicleCard({ booking }: { booking: Booking }) {
       eyebrow="Reserved Vehicle"
       title={`${booking.car?.brand || "Unknown"} ${booking.car?.model || ""}`}
       aside={
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#f3ead7] text-[#96743b]">
-          <CarIllustration className="h-8 w-10" wheelFill="#f3ead7" />
+        <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-2xl bg-[#f3ead7]">
+          <CarImage
+            {...carImages(booking.car)}
+            alt={carDisplayName(booking.car)}
+            sizes="80px"
+            className="object-cover"
+          />
         </div>
       }
     >

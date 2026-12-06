@@ -1,8 +1,6 @@
-import { BACKEND_URL } from "@/lib/api";
-
-// Served by the backend (higher resolution than the copy in /public). Local
-// backend IPs cannot go through the Next optimizer, hence `unoptimized`.
-export const HERO_IMAGE = `${BACKEND_URL}/images/cars/bmw-m4.jpg`;
+// Copied from the backend's hi-res seed photo into /public so the home page
+// shows it even when the Laravel backend isn't running.
+export const HERO_IMAGE = "/images/hero-bmw-m4.jpg";
 
 /** Maps an in-app path to where a link should really go (login for guests). */
 export type Destination = (path: string) => string;

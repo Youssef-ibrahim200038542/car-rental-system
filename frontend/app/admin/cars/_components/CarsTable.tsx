@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { Car } from "@/lib/types";
+import { carDisplayName, carImages } from "@/lib/cars";
+import CarImage from "../../../components/CarImage";
 import { DataRow, DataTable } from "../../_components/DataTable";
 import { StatusBadge } from "../../_components/StatusBadge";
-import { CarIllustration } from "../../_components/icons";
 import { formatEGP } from "../../_lib/format";
 import { cellClass, rowActionClass } from "../../_lib/ui";
 
@@ -12,10 +13,18 @@ type RowProps = {
   onDelete: (car: Car) => void;
 };
 
-function CarThumb() {
+function CarThumb({ car }: { car: Car }) {
+  const { src, fallbackSrc } = carImages(car);
+
   return (
-    <div className="flex h-14 w-[72px] shrink-0 items-center justify-center rounded-2xl border border-[#e9e5dc] bg-[#f8f8f5] text-[#8d9b8d]">
-      <CarIllustration />
+    <div className="relative h-14 w-[72px] shrink-0 overflow-hidden rounded-2xl border border-[#e9e5dc] bg-[#f8f8f5]">
+      <CarImage
+        src={src}
+        fallbackSrc={fallbackSrc}
+        alt={carDisplayName(car)}
+        sizes="72px"
+        className="object-cover"
+      />
     </div>
   );
 }
@@ -48,7 +57,7 @@ function CarRow(props: RowProps) {
     <DataRow>
       <td className={cellClass}>
         <div className="flex items-center gap-3">
-          <CarThumb />
+          <CarThumb car={car} />
           <div>
             <p className="font-bold text-[#0a1411]">
               {car.brand} {car.model}
@@ -83,7 +92,7 @@ function CarCard(props: RowProps) {
   return (
     <article className="rounded-2xl border border-[#e9e5dc] bg-white p-4">
       <div className="flex items-start gap-3">
-        <CarThumb />
+        <CarThumb car={car} />
         <div className="min-w-0 flex-1">
           <h3 className="font-bold text-[#0a1411]">
             {car.brand} {car.model}

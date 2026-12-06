@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import type { Car } from "@/lib/types";
 import { StatusBadge } from "../../_components/StatusBadge";
-import { CarIllustration } from "../../_components/icons";
+import { carDisplayName, carImages } from "@/lib/cars";
+import CarImage from "../../../components/CarImage";
 import { formatDate, formatEGP, humanize } from "../../_lib/format";
 
 function DetailItem({
@@ -49,8 +50,13 @@ export function CarSummary({ car }: { car: Car }) {
   return (
     <div className="border-b border-[#e9e5dc] bg-[#fcfbf8] p-6 sm:p-8">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-        <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl border border-[#e9e5dc] bg-[#f3ead7] text-[#96743b]">
-          <CarIllustration className="h-14 w-16" wheelFill="#f3ead7" />
+        <div className="relative h-28 w-full shrink-0 overflow-hidden rounded-2xl border border-[#e9e5dc] bg-[#f3ead7] sm:h-24 sm:w-40">
+          <CarImage
+            {...carImages(car)}
+            alt={carDisplayName(car)}
+            sizes="(min-width: 640px) 160px, 100vw"
+            className="object-cover"
+          />
         </div>
 
         <div className="min-w-0 flex-1">
